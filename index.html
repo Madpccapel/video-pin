@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Acceso restringido</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background-color: #111;
+      color: #fff;
+      font-family: system-ui, sans-serif;
+    }
+    .caja {
+      background: #1e1e1e;
+      padding: 2rem;
+      border-radius: 12px;
+      text-align: center;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+    }
+    input {
+      font-size: 2rem;
+      width: 140px;
+      text-align: center;
+      letter-spacing: 8px;
+      padding: 8px;
+      border-radius: 8px;
+      border: 2px solid #444;
+      background: #000;
+      color: #fff;
+      margin: 15px 0;
+    }
+    button {
+      display: block;
+      width: 100%;
+      padding: 10px;
+      font-size: 1rem;
+      background: #2563eb;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    button:hover { background: #1d4ed8; }
+    .error { color: #f87171; margin-top: 10px; height: 20px; }
+    video {
+      display: none;
+      max-width: 90vw;
+      max-height: 90vh;
+      border-radius: 8px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="caja" id="pantalla-pin">
+    <h2>Introduce el PIN</h2>
+    <input type="password" id="pin" maxlength="4" inputmode="numeric" placeholder="••••">
+    <button onclick="comprobarPin()">Ver vídeo</button>
+    <div class="error" id="mensaje-error"></div>
+  </div>
+
+  <video id="reproductor" controls>
+    <source src="video.mp4" type="video/mp4">
+    Tu navegador no soporta este vídeo.
+  </video>
+
+  <script>
+    // CAMBIA AQUÍ TU CONTRASEÑA DE 4 DÍGITOS:
+    const PIN_CORRECTO = "6666";
+
+    const inputPin = document.getElementById("pin");
+    const errorDiv = document.getElementById("mensaje-error");
+
+    // Permite pulsar Enter en lugar de hacer clic en el botón
+    inputPin.addEventListener("keypress", function(e) {
+      if (e.key === "Enter") comprobarPin();
+    });
+
+    function comprobarPin() {
+      if (inputPin.value === PIN_CORRECTO) {
+        document.getElementById("pantalla-pin").style.display = "none";
+        const video = document.getElementById("reproductor");
+        video.style.display = "block";
+        video.play();
+      } else {
+        errorDiv.textContent = "PIN incorrecto";
+        inputPin.value = "";
+        inputPin.focus();
+      }
+    }
+  </script>
+
+</body>
+</html>
